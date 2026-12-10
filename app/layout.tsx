@@ -27,12 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider
-      proxyUrl={
-        process.env.NODE_ENV === 'production' ? '/api/clerk-proxy' : undefined
-      }
-      clerkJSUrl="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
-    >
+    <ClerkProvider>
       <html
         lang="en"
         suppressHydrationWarning

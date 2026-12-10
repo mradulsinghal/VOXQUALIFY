@@ -7,6 +7,18 @@ async function proxyToClerk(
   const { path = [] } = await context.params;
   const targetPath = path.join('/');
   const search = request.nextUrl.search;
+
+  if (targetPath.startsWith('npm/')) {
+    const cdnRes = await fetch(`https://cdn.jsdelivr.net/${targetPath}${search}`);
+    const cdnHeaders = new Headers(cdnRes.headers);
+    cdnHeaders.delete('content-encoding');
+    cdnHeaders.delete('content-length');
+    return new NextResponse(cdnRes.body, {
+      status: cdnRes.status,
+      headers: cdnHeaders,
+    });
+  }
+
   const targetUrl = `https://frontend-api.clerk.dev/${targetPath}${search}`;
 
   const headers = new Headers(request.headers);

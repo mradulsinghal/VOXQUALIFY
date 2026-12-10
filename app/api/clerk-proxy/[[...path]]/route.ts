@@ -22,7 +22,7 @@ async function proxyToClerk(
   const targetUrl = `https://frontend-api.clerk.dev/${targetPath}${search}`;
 
   const headers = new Headers(request.headers);
-  headers.set('Clerk-Proxy-Url', `${request.nextUrl.origin}/__clerk`);
+  headers.set('Clerk-Proxy-Url', `${request.nextUrl.origin}/api/clerk-proxy`);
   headers.set('Clerk-Secret-Key', process.env.CLERK_SECRET_KEY || '');
   headers.set(
     'X-Forwarded-For',

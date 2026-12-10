@@ -28,7 +28,9 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider
-      proxyUrl={process.env.NODE_ENV === 'production' ? '/__clerk' : undefined}
+      proxyUrl={
+        process.env.NODE_ENV === 'production' ? '/api/clerk-proxy' : undefined
+      }
       clerkJSUrl="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
     >
       <html

@@ -27,7 +27,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      proxyUrl={process.env.NODE_ENV === 'production' ? '/__clerk' : undefined}
+    >
       <html
         lang="en"
         suppressHydrationWarning

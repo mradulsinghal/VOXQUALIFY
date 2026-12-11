@@ -16,8 +16,6 @@ import { FaqSection } from '@/components/landing/FaqSection';
 import { CtaFooter } from '@/components/landing/CtaFooter';
 import { Logo } from '@/components/ui/Logo';
 
-export const instant = false;
-
 export default async function HomePage() {
   const user = await getSessionUser();
 

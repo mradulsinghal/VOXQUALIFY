@@ -2,8 +2,6 @@ import { notFound } from 'next/navigation';
 import { getSupabaseAdmin } from '@/lib/supabase/admin';
 import { VoiceStudio } from '@/components/voice/VoiceStudio';
 
-export const instant = false;
-
 export default async function PublicCallPage({
   params,
 }: {
